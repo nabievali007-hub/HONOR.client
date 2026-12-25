@@ -1,3 +1,4 @@
+
 name: Build HONOR CLIENT
 
 on:
@@ -12,9 +13,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract project
-        run: unzip HONOR_CLIENT_v0.2_source.zip -d project
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -25,11 +23,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build APK
-        run: |
-          cd project/HONOR_CLIENT_v0.2
-          gradle assembleDebug
+        run: gradle assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HONOR-CLIENT-v0.2
-          path: project/HONOR_CLIENT_v0.2/app/build/outputs/apk/debug/app-debug.apk
+          name: HONOR-CLIENT-Beta-27.0.20
+          path: app/build/outputs/apk/debug/app-debug.apk
